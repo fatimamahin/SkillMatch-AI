@@ -196,34 +196,30 @@ st.markdown(
 # 2. TECHNICAL SKILLS DATABASE
 # ==========================================
 
+
 SKILLS = [
+    # Programming and software development
     "Python",
     "C++",
     "Java",
     "C",
+    "C#",
+    "JavaScript",
+    "TypeScript",
     "SQL",
-    "Machine Learning",
-    "Deep Learning",
-    "Artificial Intelligence",
-    "Data Analysis",
-    "NumPy",
-    "Pandas",
-    "Matplotlib",
-    "Scikit-learn",
-    "TensorFlow",
-    "PyTorch",
     "HTML",
     "CSS",
-    "JavaScript",
+    "PHP",
+    "React",
+    "Node.js",
+    "Flask",
+    "Django",
+    "Streamlit",
+    "REST API",
     "Git",
     "GitHub",
-    "Excel",
-    "Power BI",
-    "Tableau",
-    "Natural Language Processing",
-    "Computer Vision",
-    "Flask",
-    "Streamlit",
+    "Linux",
+    "Docker",
     "Data Structures",
     "Algorithms",
     "Operating Systems",
@@ -231,67 +227,178 @@ SKILLS = [
     "Cloud Computing",
     "AWS",
     "Azure",
-    "Docker",
-    "REST API",
-    "Linux",
+
+    # AI, machine learning and data
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Natural Language Processing",
+    "Computer Vision",
+    "Data Analysis",
+    "Data Science",
+    "Data Visualization",
     "Statistics",
-    "Data Visualization"
+    "NumPy",
+    "Pandas",
+    "Matplotlib",
+    "Scikit-learn",
+    "TensorFlow",
+    "PyTorch",
+    "Power BI",
+    "Tableau",
+    "Excel",
+    "Google Analytics",
+
+    # Business and management
+    "Business Analysis",
+    "Business Development",
+    "Project Management",
+    "Product Management",
+    "Market Research",
+    "Strategic Planning",
+    "Operations Management",
+    "Customer Relationship Management",
+    "CRM",
+    "Sales",
+    "Client Relations",
+    "Entrepreneurship",
+
+    # Marketing and content
+    "Digital Marketing",
+    "Social Media Marketing",
+    "Search Engine Optimization",
+    "SEO",
+    "Search Engine Marketing",
+    "SEM",
+    "Content Marketing",
+    "Content Writing",
+    "Copywriting",
+    "Email Marketing",
+    "Brand Management",
+    "Campaign Management",
+    "Public Relations",
+    "Google Ads",
+
+    # Finance and accounting
+    "Financial Analysis",
+    "Accounting",
+    "Financial Modeling",
+    "Budgeting",
+    "Bookkeeping",
+    "Auditing",
+    "Taxation",
+    "Investment Analysis",
+    "Financial Reporting",
+    "Tally",
+
+    # Human resources
+    "Human Resources",
+    "HR",
+    "Recruitment",
+    "Talent Acquisition",
+    "Employee Engagement",
+    "Payroll",
+    "Training and Development",
+    "Interviewing",
+
+    # Design and creative
+    "UI/UX Design",
+    "User Experience",
+    "User Research",
+    "Figma",
+    "Graphic Design",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Canva",
+    "Wireframing",
+    "Prototyping",
+    "Video Editing",
+    "Animation",
+
+    # General professional skills
+    "Communication",
+    "Written Communication",
+    "Verbal Communication",
+    "Teamwork",
+    "Leadership",
+    "Problem Solving",
+    "Critical Thinking",
+    "Time Management",
+    "Presentation Skills",
+    "Creativity",
+    "Research",
+    "Attention to Detail",
+    "Adaptability",
+    "Negotiation",
+    "Organization"
 ]
-
-
 # ==========================================
 # 3. SKILL EXTRACTION FUNCTION
 # ==========================================
 
-def extract_skills(text):
 
+SKILL_ALIASES = {
+    "Machine Learning": ["ML"],
+    "Artificial Intelligence": ["AI"],
+    "JavaScript": ["JS"],
+    "Search Engine Optimization": ["SEO"],
+    "Search Engine Marketing": ["SEM"],
+    "Social Media Marketing": ["Social Media Management"],
+    "Excel": ["MS Excel", "Microsoft Excel"],
+    "Power BI": ["PowerBI"],
+    "Data Analysis": ["Data Analytics"],
+    "Human Resources": ["HR"],
+    "Customer Relationship Management": ["CRM"],
+    "Content Writing": ["Content Creation"],
+    "Graphic Design": ["Visual Design"],
+}
+
+
+def extract_skills(text):
     found_skills = []
 
     for skill in SKILLS:
+        terms = [skill] + SKILL_ALIASES.get(skill, [])
 
-        pattern = (
-            r"(?<!\w)"
-            + re.escape(skill)
-            + r"(?!\w)"
-        )
+        for term in terms:
+            pattern = (
+                r"(?<!\w)"
+                + re.escape(term)
+                + r"(?!\w)"
+            )
 
-        if re.search(pattern, text, re.IGNORECASE):
-            found_skills.append(skill)
+            if re.search(pattern, text, re.IGNORECASE):
+                found_skills.append(skill)
+                break
 
     return found_skills
-
-
-# ==========================================
-# 4. SKILL MATCHING FUNCTION
-# ==========================================
 
 def calculate_match(resume_skills, job_skills):
 
     matched_skills = []
-    missing_skills = []
 
     for skill in job_skills:
-
         if skill in resume_skills:
             matched_skills.append(skill)
 
-        else:
+    missing_skills = []
+
+    for skill in job_skills:
+        if skill not in resume_skills:
             missing_skills.append(skill)
 
     if len(job_skills) == 0:
         match_percentage = 0
-
     else:
-        match_percentage = (
-            len(matched_skills) / len(job_skills)
-        ) * 100
+        match_percentage = round(
+            len(matched_skills) / len(job_skills) * 100
+        )
 
     return (
         matched_skills,
         missing_skills,
-        round(match_percentage, 2)
+        match_percentage
     )
-
 
 # ==========================================
 # 5. LEARNING ROADMAP DATABASE
@@ -496,28 +603,53 @@ with st.sidebar:
         "SkillMatch AI • Student Project"
     )
 
-st.markdown(
-    """
-    <div style="
-        background: linear-gradient(120deg, #29264F, #6554D9);
-        padding: 30px;
-        border-radius: 22px;
-        margin-bottom: 24px;
-    ">
-        <p style="color: #CFC9FF; font-size: 13px;">
-            AI CAREER COMPANION
-        </p>
-        <h1 style="color: white; font-size: 38px;">
-            SkillMatch AI
-        </h1>
-        <p style="color: #E5E2FF; font-size: 16px;">
-            Discover your strengths. Identify skill gaps.
-            Get closer to your next internship.
-        </p>
+
+
+st.html("""
+<div style="background: linear-gradient(120deg, #29264F, #6554D9);
+            padding: 34px; border-radius: 22px; margin-bottom: 24px;
+            box-shadow: 0 10px 28px rgba(91, 75, 216, 0.18);">
+
+    <p style="color: #CFC9FF; font-size: 12px; font-weight: 700;
+              letter-spacing: 2px; margin-bottom: 10px;">
+        YOUR AI CAREER COMPANION
+    </p>
+
+    <h1 style="color: white; font-size: 40px; font-weight: 800;
+               margin: 0;">
+        SkillMatch AI
+    </h1>
+
+    <p style="color: #E5E2FF; font-size: 17px; margin-top: 14px;
+              margin-bottom: 18px; max-width: 650px;">
+        Understand your strengths, discover skill gaps,
+        and prepare confidently for your next internship.
+    </p>
+
+    <div style="display: inline-block;
+                background: rgba(255,255,255,0.14);
+                border: 1px solid rgba(255,255,255,0.25);
+                color: white; padding: 8px 14px;
+                border-radius: 30px; font-size: 12px;">
+        ✦ STUDENT BETA VERSION
     </div>
-    """,
-    unsafe_allow_html=True
+
+</div>
+""")
+
+st.info(
+    "Welcome to SkillMatch AI! Upload a text-based PDF resume "
+    "and paste an internship description to begin. "
+    "This beta provides automated skill matching, not a hiring "
+    "prediction or professional ATS audit."
 )
+
+st.caption(
+    "Privacy note: Please upload only a resume you are comfortable "
+    "using for this beta. Avoid including sensitive personal "
+    "information that is not needed for skill analysis."
+)
+
 
 st.write(
     "Upload your resume and compare your skills "
@@ -531,31 +663,54 @@ st.divider()
 # ==========================================
 
 
+
+st.markdown(
+    """
+    <h3 style="margin-bottom: 4px;">Start your skill analysis</h3>
+    <p style="color: #777; margin-top: 0;">
+        Complete both steps below to discover your internship readiness.
+    </p>
+    """,
+    unsafe_allow_html=True
+)
+
 left_column, right_column = st.columns(2, gap="large")
 
 with left_column:
 
-    st.header("1. Upload Your Resume")
+    with st.container(border=True):
 
-    resume = st.file_uploader(
-        "Choose your resume in PDF format",
-        type=["pdf"]
-    )
+        st.markdown("### 01  Resume")
 
-    st.caption("Upload a text-based PDF resume.")
+        resume = st.file_uploader(
+            "Upload your resume",
+            type=["pdf"],
+            help="Upload a text-based PDF resume."
+        )
+
+        st.caption(
+            "PDF format only • Use a readable, text-based PDF"
+        )
 
 with right_column:
 
-    st.header("2. Internship Description")
+    with st.container(border=True):
 
-    job_description = st.text_area(
-        "Paste the internship or job description here",
-        placeholder=(
-            "Enter the required skills, qualifications "
-            "and responsibilities..."
-        ),
-        height=250
-    )
+        st.markdown("### 02  Internship details")
+
+        job_description = st.text_area(
+            "Job description",
+            placeholder=(
+                "Paste the internship role, required skills, "
+                "qualifications and responsibilities here..."
+            ),
+            height=220,
+            help="Include the full job description for better matching."
+        )
+
+        st.caption(
+            "Tip: Include the technical skills and requirements."
+        )
 
 # ==========================================
 # 10. ANALYSE BUTTON
